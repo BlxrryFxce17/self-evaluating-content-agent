@@ -1,16 +1,29 @@
-# 🎓 Autonomous Self-Evaluating Lesson Content Generator
-
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-orange.svg)](https://github.com/langchain-ai/langgraph)
-[![Live Demo: GitHub Pages](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-brightgreen.svg)](https://blxrryfxce17.github.io/self-evaluating-content-agent/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Tests: Passing](https://img.shields.io/badge/Tests-9%20Passed-brightgreen.svg)]()
-
-> **Submission for GenAI Engineer — Content Systems Take-Home Assessment**  
-> An autonomous agentic system that generates beginner-friendly educational content, judges its own quality against a strict binary pass/fail rubric, self-evolves across runs, and ships only when all quality gates clear.  
-> 🌐 **Live Interactive App:** [https://blxrryfxce17.github.io/self-evaluating-content-agent/](https://blxrryfxce17.github.io/self-evaluating-content-agent/)
+<div align="center">
+  <h1>Self-Evaluating Lesson Content Agent</h1>
+  <p>A LangGraph pipeline that drafts beginner-friendly AI lessons, checks them against six pass/fail criteria, and uses the feedback to revise rejected drafts.</p>
+  <p>
+    <a href="https://blxrryfxce17.github.io/self-evaluating-content-agent/"><img src="https://img.shields.io/badge/Live_Rubric_Playground-24292F?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Live Rubric Playground" /></a>
+    <a href="FINAL_LESSON_RAG.md"><img src="https://img.shields.io/badge/Sample_Lesson-2563EB?style=for-the-badge" alt="Sample Lesson" /></a>
+    <a href="#-quickstart--setup"><img src="https://img.shields.io/badge/Run_the_Full_Agent-C75146?style=for-the-badge" alt="Run the Full Agent" /></a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/LangGraph-173A34?style=for-the-badge&amp;logo=langgraph&amp;logoColor=white" alt="LangGraph" />
+    <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&amp;logo=streamlit&amp;logoColor=white" alt="Streamlit" />
+    <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&amp;logo=sqlite&amp;logoColor=white" alt="SQLite" />
+  </p>
+</div>
 
 ---
+
+The [browser playground](https://blxrryfxce17.github.io/self-evaluating-content-agent/) runs a simplified, client-side evaluator for RAG lessons. It uses sample text and heuristic checks, not the Python agent or an external model. Use the local CLI or Streamlit dashboard to try the full generation, evaluation, and revision loop.
+
+## Features
+
+- **Six rubric checks** cover accuracy, reading level, analogies, jargon, topic coverage, and lesson flow.
+- **Bounded revisions** use feedback from rejected drafts, and an audit log records the reasons.
+- **Persistent memory** keeps failure patterns and guidelines in SQLite for later runs.
+- **Offline mode** makes the workflow explorable without provider credentials. Optional model providers are configured locally.
 
 ## 📑 Quick Navigation
 * [🎯 Problem & Target Learner Persona](#-problem--target-learner-persona)
@@ -227,7 +240,7 @@ Launch the Streamlit interactive console:
 streamlit run app.py
 ```
 
-### Features:
+### Features
 * **Live Graph Execution:** Real-time generation, evaluation, and shipping status.
 * **Checkpoint Inspector:** Colored visual cards showing exact pass/fail reasons and readability scores.
 * **Rejection Audit Trail:** Expandable panels showing what failed on each iteration and what remediation prompt was dispatched.
@@ -243,7 +256,7 @@ Run the complete test suite with `pytest`:
 python -m pytest -v
 ```
 
-All 9 unit and integration tests verify:
+The test suite covers:
 * Individual binary pass/fail evaluator checkpoints.
 * Unexplained jargon interception.
 * Deliberate flaw detection and recovery.
